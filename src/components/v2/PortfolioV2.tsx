@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import styles from "./PortfolioV2.module.css";
 import { portfolioItems } from "@/content/portfolio-items";
+import { featuredItems } from "@/content/featured-items";
 import { PortfolioItem } from "@/types";
 
 import SmartVideoPlayer from "@/components/ui/SmartVideoPlayer";
@@ -39,20 +40,24 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
 
   const isWide = selectedItem?.videoAspectRatio?.replace(/\s/g, "") === "16/9";
 
-  const currentIndex = selectedItem ? portfolioItems.findIndex((item) => item.id === selectedItem.id) : -1;
+  // Os favoritos de "Minhas Edições" (ids E1..E4) navegam entre si; o resto, pela lista do portfólio
+  const navList: PortfolioItem[] = selectedItem?.id.startsWith("E")
+    ? featuredItems.map((f) => f.item)
+    : portfolioItems;
+  const currentIndex = selectedItem ? navList.findIndex((item) => item.id === selectedItem.id) : -1;
 
   const handlePrev = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (currentIndex === -1) return;
-    const prevIdx = (currentIndex - 1 + portfolioItems.length) % portfolioItems.length;
-    handleOpen(portfolioItems[prevIdx]);
+    const prevIdx = (currentIndex - 1 + navList.length) % navList.length;
+    handleOpen(navList[prevIdx]);
   };
 
   const handleNext = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (currentIndex === -1) return;
-    const nextIdx = (currentIndex + 1) % portfolioItems.length;
-    handleOpen(portfolioItems[nextIdx]);
+    const nextIdx = (currentIndex + 1) % navList.length;
+    handleOpen(navList[nextIdx]);
   };
 
   React.useEffect(() => {

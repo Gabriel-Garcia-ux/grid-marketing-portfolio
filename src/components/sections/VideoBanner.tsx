@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import styles from "./VideoBanner.module.css";
 import { siteContent } from "@/content/site-content";
 
@@ -50,12 +51,13 @@ export default function VideoBanner() {
                 onClick={() => setPlaying(true)}
                 aria-label="Assistir ao vídeo de apresentação da Grid Marketing"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`}
+                <Image
+                  src="/images/banner-capa.jpg"
                   alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 55vw"
                   className={styles.thumb}
-                  fetchPriority="high"
                 />
                 <span className={styles.burst} aria-hidden="true">
                   PLAY!
