@@ -4,12 +4,16 @@
   left: 0;
   right: 0;
   z-index: 100;
-  background: var(--paper);
-  transition: box-shadow 0.3s var(--ease-out);
+  background: #0e0c0b;
+  transition: background 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), backdrop-filter 0.35s;
 }
 
+/* Rolando: preto translúcido tipo vidro, dá para ver o site passando por baixo */
 .header.scrolled {
-  box-shadow: 0 1px 0 var(--line);
+  background: rgba(14, 12, 11, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
 .inner {
@@ -22,7 +26,7 @@
 
 .headerLine {
   height: 1px;
-  background: var(--line);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* Brand */
@@ -36,7 +40,7 @@
 .brandName {
   font-family: var(--font-display);
   font-size: clamp(1rem, 1.8vw, 1.4rem);
-  color: var(--ink);
+  color: #e5392b;
   letter-spacing: 0.08em;
   line-height: 1;
 }
@@ -45,7 +49,7 @@
   font-family: var(--font-interface);
   font-size: 0.55rem;
   letter-spacing: 0.22em;
-  color: var(--rust);
+  color: #ffffff;
   text-transform: uppercase;
 }
 
@@ -63,7 +67,7 @@
   font-size: var(--text-xs);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   position: relative;
   padding-bottom: 2px;
@@ -76,8 +80,8 @@
   bottom: -2px;
   left: 0;
   right: 100%;
-  height: 1px;
-  background: var(--rust);
+  height: 2px;
+  background: #c0392b;
   transition: right 0.3s var(--ease-out);
 }
 
@@ -86,8 +90,9 @@
   right: 0;
 }
 
+.navLink:hover,
 .navLink.active {
-  color: var(--ink);
+  color: #ffffff;
 }
 
 /* Actions */
@@ -102,17 +107,17 @@
   font-size: var(--text-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--paper-light);
-  background: var(--ink);
-  border: 1px solid var(--ink);
+  color: #ffffff;
+  background: #a8261b;
+  border: 1px solid #a8261b;
   padding: 0.5rem 1.2rem;
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
 
 .ctaBtn:hover {
-  background: var(--rust);
-  border-color: var(--rust);
+  background: #c0392b;
+  border-color: #c0392b;
 }
 
 /* Burger */
@@ -131,7 +136,7 @@
   display: block;
   width: 100%;
   height: 1px;
-  background: var(--ink);
+  background: #ffffff;
   transition: transform 0.3s var(--ease-out), opacity 0.2s;
   transform-origin: center;
 }

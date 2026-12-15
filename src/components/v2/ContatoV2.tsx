@@ -100,32 +100,6 @@ export default function ContatoV2() {
         </div>
       </div>
 
-      {/* Ilustração Gravada de Mapa no Rodapé */}
-      <div className={styles.mapFooter}>
-        <svg
-          className={styles.mapSvg}
-          viewBox="0 0 800 120"
-          fill="none"
-          stroke="#382f27"
-          strokeWidth="0.8"
-        >
-          {/* Ruas e quadras gravadas no mapa vintage */}
-          <path d="M20 100 Q 200 40 400 90 T 780 30" strokeDasharray="3,3" />
-          <path d="M50 20 C 150 90 250 10 350 70 S 650 100 750 40" />
-          <path d="M100 110 L 140 10 L 180 110 Z" opacity="0.4" />
-          <path d="M280 110 L 320 30 L 360 110 Z" opacity="0.4" />
-          <path d="M480 110 L 520 20 L 560 110 Z" opacity="0.4" />
-          <path d="M680 110 L 720 40 L 760 110 Z" opacity="0.4" />
-          {/* Pin Vermelho de Localização */}
-          <circle cx="400" cy="70" r="6" fill="#8b261b" />
-          <path d="M400 76 L 400 90" stroke="#8b261b" strokeWidth="2" />
-        </svg>
-
-        <div className={styles.studioFooterText}>
-          · GRID ·
-        </div>
-
-      </div>
     </section>
   );
 }
