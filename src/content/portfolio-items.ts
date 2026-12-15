@@ -417,7 +417,7 @@ export const portfolioItems: PortfolioItem[] = [
     client: "Grid Marketing",
     category: "Cursos de Saúde",
     year: "2026",
-    poster: "/imagens moldura/lote dez 2026/bmi-aquela-duvida.jpg",
+    poster: "/imagens moldura/lote dez 2026/bmi-terminou-avaliacao.jpg",
     video: "https://youtube.com/shorts/UoG3MKEst4I",
     alt: "Moldura do vídeo BMI aquela dúvida",
     thumbnailAspectRatio: "4 / 5",
