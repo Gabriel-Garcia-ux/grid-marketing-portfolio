@@ -168,9 +168,8 @@ export default function ServicosV2() {
   return (
     <section id="servicos" className={styles.section}>
       <div className={styles.titleContainer}>
-        <h2 className={styles.sectionTitle}>
-          <span className={styles.dropCapBox}>S</span>ERVIÇOS
-        </h2>
+        <span className={styles.chapterTag}>CAPÍTULO 3</span>
+        <h2 className={styles.sectionTitle}>SERVIÇOS</h2>
       </div>
 
       <div className={styles.cardsGrid}>

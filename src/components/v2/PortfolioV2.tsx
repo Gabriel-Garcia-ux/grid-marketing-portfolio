@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import styles from "./PortfolioV2.module.css";
 import { portfolioItems } from "@/content/portfolio-items";
+import { featuredItems } from "@/content/featured-items";
 import { PortfolioItem } from "@/types";
 
 import SmartVideoPlayer from "@/components/ui/SmartVideoPlayer";
@@ -12,6 +13,9 @@ interface PortfolioV2Props {
   selectedProject?: PortfolioItem | null;
   onSelectProject?: (item: PortfolioItem | null) => void;
 }
+
+// Vídeos a partir deste número ganham a estrela "NOVO!" (atualize a cada lote novo)
+const NEW_FROM = 29;
 
 export default function PortfolioV2({ selectedProject: externalSelected, onSelectProject }: PortfolioV2Props) {
   const [internalSelected, setInternalSelected] = useState<PortfolioItem | null>(null);
@@ -36,20 +40,24 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
 
   const isWide = selectedItem?.videoAspectRatio?.replace(/\s/g, "") === "16/9";
 
-  const currentIndex = selectedItem ? portfolioItems.findIndex((item) => item.id === selectedItem.id) : -1;
+  // Os favoritos de "Minhas Edições" (ids E1..E4) navegam entre si; o resto, pela lista do portfólio
+  const navList: PortfolioItem[] = selectedItem?.id.startsWith("E")
+    ? featuredItems.map((f) => f.item)
+    : portfolioItems;
+  const currentIndex = selectedItem ? navList.findIndex((item) => item.id === selectedItem.id) : -1;
 
   const handlePrev = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (currentIndex === -1) return;
-    const prevIdx = (currentIndex - 1 + portfolioItems.length) % portfolioItems.length;
-    handleOpen(portfolioItems[prevIdx]);
+    const prevIdx = (currentIndex - 1 + navList.length) % navList.length;
+    handleOpen(navList[prevIdx]);
   };
 
   const handleNext = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (currentIndex === -1) return;
-    const nextIdx = (currentIndex + 1) % portfolioItems.length;
-    handleOpen(portfolioItems[nextIdx]);
+    const nextIdx = (currentIndex + 1) % navList.length;
+    handleOpen(navList[nextIdx]);
   };
 
   React.useEffect(() => {
@@ -66,9 +74,9 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
   return (
     <section id="portfolio" className={styles.section}>
       <div className={styles.titleContainer}>
-        <h2 className={styles.sectionTitle}>
-          <span className={styles.dropCapBox}>P</span>ORTFÓLIO
-        </h2>
+        <span className={styles.chapterTag}>CAPÍTULO 4</span>
+        <h2 className={styles.sectionTitle}>PORTFÓLIO</h2>
+        <p className={styles.balloon}>Cada Reels é um capítulo. Escolhe um quadrinho e aperta o play!</p>
 
       </div>
 
@@ -81,7 +89,8 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
               className={styles.card}
               onClick={() => handleOpen(item)}
             >
-              <div className={styles.badgeNumber}>{displayNum}</div>
+              <div className={styles.badgeNumber}>CAP. {displayNum}</div>
+              {Number(item.id) >= NEW_FROM && <span className={styles.newStar}>NOVO!</span>}
               <div className={styles.playBadge}>▶</div>
 
               <div className={styles.posterWrapper}>

@@ -1,54 +1,73 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
+import Image from "next/image";
 import styles from "./VideoBanner.module.css";
+import { siteContent } from "@/content/site-content";
 
+const VIDEO_ID = "fF3gGSyuxYA";
+
+// Capa da "revista": o vídeo só carrega quando a pessoa aperta o play
+// (antes ele tocava sozinho e pesava ~1,4 MB no celular).
 export default function VideoBanner() {
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [isMuted, setIsMuted] = useState(true);
-
-  const toggleSound = () => {
-    if (!iframeRef.current?.contentWindow) return;
-    const nextMuted = !isMuted;
-    setIsMuted(nextMuted);
-    iframeRef.current.contentWindow.postMessage(
-      JSON.stringify({
-        event: "command",
-        func: nextMuted ? "mute" : "unMute",
-      }),
-      "*"
-    );
-  };
+  const [playing, setPlaying] = useState(false);
+  const { hero, authorName } = siteContent;
 
   return (
-    <section
-      id="banner-video"
-      className={styles.banner}
-      aria-label="Banner de apresentação Grid Marketing"
-    >
-      <div className={styles.videoWrapper}>
-        <iframe
-          ref={iframeRef}
-          src="https://www.youtube-nocookie.com/embed/fF3gGSyuxYA?autoplay=1&mute=1&controls=0&loop=0&rel=0&playsinline=1&modestbranding=1&enablejsapi=1&iv_load_policy=3"
-          title="Grid Marketing - Apresentação Oficial"
-          className={styles.iframe}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
+    <section id="banner-video" className={styles.banner} aria-label="Apresentação Grid Marketing">
+      <div className={styles.cover}>
+        <div className={styles.coverText}>
+          <span className={styles.issue}>EDIÇÃO ESPECIAL · {hero.badge}</span>
+          <p className={styles.title}>
+            A MÁGICA
+            <br />
+            DA <span className={styles.titleRed}>EDIÇÃO</span>
+          </p>
+          <p className={styles.balloon}>
+            Oi! Eu sou o {authorName}. {hero.subtitle}
+          </p>
+          <ul className={styles.services}>
+            {hero.servicesList.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </div>
 
-        {/* Botão de áudio opcional para permitir ouvir com som */}
-        <button
-          className={styles.soundButton}
-          onClick={toggleSound}
-          aria-label={isMuted ? "Ativar som do banner" : "Mutar som do banner"}
-          title={isMuted ? "Ativar áudio" : "Mutar áudio"}
-        >
-          {isMuted ? "🔇 ÁUDIO" : "🔊 ÁUDIO ATIVO"}
-        </button>
-
-        {/* Overlay sutil na base para transição orgânica com a seção seguinte */}
-        <div className={styles.overlayBottom} aria-hidden="true" />
+        <div className={styles.panel}>
+          <span className={styles.panelTag}>CAP. 00 · APRESENTAÇÃO</span>
+          <div className={styles.videoBox}>
+            {playing ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3`}
+                title="Grid Marketing - Apresentação Oficial"
+                className={styles.iframe}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <button
+                type="button"
+                className={styles.facade}
+                onClick={() => setPlaying(true)}
+                aria-label="Assistir ao vídeo de apresentação da Grid Marketing"
+              >
+                <Image
+                  src="/images/banner-capa.jpg"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 55vw"
+                  className={styles.thumb}
+                />
+                <span className={styles.burst} aria-hidden="true">
+                  PLAY!
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
       </div>
+      <p className={styles.scrollHint}>{hero.tagline}</p>
     </section>
   );
 }

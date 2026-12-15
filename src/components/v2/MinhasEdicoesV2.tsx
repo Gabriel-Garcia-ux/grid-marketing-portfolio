@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import styles from "./MinhasEdicoesV2.module.css";
-import { portfolioItems } from "@/content/portfolio-items";
+import { featuredItems } from "@/content/featured-items";
 import { PortfolioItem } from "@/types";
 
 interface MinhasEdicoesV2Props {
@@ -13,93 +13,13 @@ interface MinhasEdicoesV2Props {
 export default function MinhasEdicoesV2({ onSelectProject }: MinhasEdicoesV2Props) {
   const [activeFilter, setActiveFilter] = useState("TODOS");
 
-  // Destaques reais da Versão 1
-  const featured: Array<{
-    id: string;
-    title: string;
-    category: string;
-    poster: string;
-    video: string;
-    item: PortfolioItem;
-  }> = [
-    {
-      id: "01",
-      title: "A REVOLUÇÃO DO NOMAD CHIP",
-      category: "Edição com IA",
-      poster: "/imagens moldura/Nova pasta/Nomad eCHIP.png",
-      video: "https://youtube.com/shorts/U8dBsqud1uY?feature=share",
-      item: {
-        id: "E1",
-        title: "A Revolução Invisível: Nomad Chip",
-        client: "Grid Marketing",
-        category: "Edição com IA",
-        year: "2024",
-        poster: "/imagens moldura/Nova pasta/Nomad eCHIP.png",
-        video: "https://youtube.com/shorts/U8dBsqud1uY?feature=share",
-        alt: "Moldura do vídeo Nomad eCHIP",
-        aiTag: true,
-      },
-    },
-    {
-      id: "02",
-      title: "O FUTURO NOS OLHOS: RAY-BAN META",
-      category: "Edição com IA",
-      poster: "/imagens moldura/Nova pasta/Rayban Meta.png",
-      video: "https://youtube.com/shorts/ibrldvDBNyg?feature=share",
-      item: {
-        id: "E2",
-        title: "O Futuro nos Olhos: Ray-Ban Meta",
-        client: "Grid Marketing",
-        category: "Edição com IA",
-        year: "2024",
-        poster: "/imagens moldura/Nova pasta/Rayban Meta.png",
-        video: "https://youtube.com/shorts/ibrldvDBNyg?feature=share",
-        alt: "Moldura do vídeo Rayban Meta",
-        aiTag: true,
-      },
-    },
-    {
-      id: "03",
-      title: "DO CAOS BRUTO À OBRA-PRIMA",
-      category: "Arquitetura & Marmoraria",
-      poster: "/imagens moldura/Nova pasta/do bruto ao projeto.png",
-      video: "https://youtube.com/shorts/3Mzjrb7DbNE?feature=share",
-      item: {
-        id: "E3",
-        title: "Do Caos Bruto à Obra-Prima",
-        client: "Grid Marketing",
-        category: "Arquitetura & Marmoraria",
-        year: "2024",
-        poster: "/imagens moldura/Nova pasta/do bruto ao projeto.png",
-        video: "https://youtube.com/shorts/3Mzjrb7DbNE?feature=share",
-        alt: "Moldura do vídeo Do Bruto ao Projeto",
-      },
-    },
-    {
-      id: "04",
-      title: "O ANÚNCIO QUE ESCALA VENDAS",
-      category: "Marketing Digital",
-      poster: "/imagens moldura/novos videos/molduras/GRID ANUNCIO.png",
-      video: "https://youtube.com/shorts/tkXd3vp7mwc?feature=share",
-      item: {
-        id: "E4",
-        title: "O Anúncio Criado para Escalar Vendas",
-        client: "Grid Marketing",
-        category: "Marketing Digital",
-        year: "2024",
-        poster: "/imagens moldura/novos videos/molduras/GRID ANUNCIO.png",
-        video: "https://youtube.com/shorts/tkXd3vp7mwc?feature=share",
-        alt: "Moldura do vídeo Grid Anúncio",
-      },
-    },
-  ];
+  const featured = featuredItems;
 
   return (
     <section id="minhas-edicoes" className={styles.section}>
       <div className={styles.titleContainer}>
-        <h2 className={styles.sectionTitle}>
-          <span className={styles.dropCapBox}>M</span>INHAS EDIÇÕES
-        </h2>
+        <span className={styles.chapterTag}>CAPÍTULO 1</span>
+        <h2 className={styles.sectionTitle}>MINHAS EDIÇÕES</h2>
 
       </div>
 
@@ -118,7 +38,6 @@ export default function MinhasEdicoesV2({ onSelectProject }: MinhasEdicoesV2Prop
               width={480}
               height={640}
               className={styles.portraitImg}
-              priority
             />
           </div>
 
@@ -156,9 +75,10 @@ export default function MinhasEdicoesV2({ onSelectProject }: MinhasEdicoesV2Prop
             alt="Mona Lisa apontando para Gabriel Garcia"
             width={520}
             height={780}
+            sizes="240px"
             className={styles.monaLisaImg}
-            priority
           />
+          <p className={styles.monaBalloon}>Esses são os favoritos dele!</p>
         </div>
 
       {/* Barra de Filtros dividida com espaço central (Print 4) */}

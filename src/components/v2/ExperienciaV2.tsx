@@ -8,9 +8,8 @@ export default function ExperienciaV2() {
   return (
     <section id="experiencia" className={styles.section}>
       <div className={styles.titleContainer}>
-        <h2 className={styles.sectionTitle}>
-          <span className={styles.dropCapBox}>E</span>XPERIÊNCIA
-        </h2>
+        <span className={styles.chapterTag}>CAPÍTULO 5</span>
+        <h2 className={styles.sectionTitle}>EXPERIÊNCIA</h2>
 
       </div>
 

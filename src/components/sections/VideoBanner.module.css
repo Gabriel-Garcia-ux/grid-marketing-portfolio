@@ -1,106 +1,201 @@
-/* ─── Banner de Vídeo ───────────────────────────────────────── */
+/* ─── Capa da revista (tema HQ) ─────────────────────────────── */
 .banner {
   position: relative;
   width: 100%;
-  height: 100vh;
-  min-height: 480px;
-  max-height: 1080px;
-  overflow: hidden;
-  background: #0a0807;
+  padding: calc(84px + 2.5rem) clamp(1.2rem, 4vw, 4.5rem) 2rem;
 }
 
-/* Wrapper do vídeo — posiciona o vídeo preenchendo todo o banner */
-.videoWrapper {
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.coverText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.issue {
+  font-family: var(--font-comic);
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+  background: var(--hq-yellow);
+  border: 4px solid var(--hq-ink);
+  padding: 4px 14px;
+  box-shadow: 5px 5px 0 var(--hq-ink);
+  transform: rotate(-2deg);
+}
+
+.title {
+  font-family: var(--font-comic);
+  font-size: clamp(3.6rem, 8.5vw, 8.4rem);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  color: var(--hq-ink);
+  text-shadow: 5px 5px 0 var(--hq-yellow), 9px 9px 0 var(--hq-red);
+  padding-top: 0.12em; /* espaço para o acento do Á */
+}
+
+.titleRed {
+  color: var(--hq-red);
+  text-shadow: 5px 5px 0 var(--hq-ink);
+}
+
+.balloon {
+  position: relative;
+  background: var(--hq-white);
+  border: 4px solid var(--hq-ink);
+  border-radius: 28px;
+  padding: 18px 24px;
+  font-family: var(--font-balloon);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.45;
+  max-width: 470px;
+  box-shadow: 6px 6px 0 var(--hq-ink);
+  margin-top: 0.4rem;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 46px;
+  bottom: -30px;
+  border: 14px solid transparent;
+  border-top: 26px solid var(--hq-ink);
+}
+
+.services {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1.4rem;
+}
+
+.services li {
+  background: var(--hq-ink);
+  color: var(--hq-yellow);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding: 6px 10px;
+}
+
+/* Painel do vídeo */
+.panel {
+  position: relative;
+  background: var(--hq-white);
+  border: 6px solid var(--hq-ink);
+  box-shadow: 12px 12px 0 var(--hq-ink);
+  padding: 12px;
+  transform: rotate(1.2deg);
+}
+
+.panelTag {
+  position: absolute;
+  top: -22px;
+  left: 18px;
+  z-index: 3;
+  font-family: var(--font-comic);
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  background: var(--hq-yellow);
+  border: 3px solid var(--hq-ink);
+  padding: 2px 12px;
+  box-shadow: 4px 4px 0 var(--hq-ink);
+  transform: rotate(-2deg);
+}
+
+.videoBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 3px solid var(--hq-ink);
+  overflow: hidden;
+}
+
+.iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 0;
 }
 
-/* Iframe que cobre 100% da viewport sem bordas pretas */
-.iframe {
+.facade {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+}
+
+.thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.facade:hover .thumb,
+.facade:focus-visible .thumb {
+  transform: scale(1.04);
+  filter: saturate(1.2);
+}
+
+/* Estrela de "PLAY!" estilo onomatopeia */
+.burst {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 100vw;
-  height: 56.25vw; /* 16:9 ratio */
-  min-height: 100vh;
-  min-width: 177.78vh; /* 16:9 ratio */
-  transform: translate(-50%, -50%);
-  border: none;
-  pointer-events: auto;
-}
-
-/* Botão de áudio sutil */
-.soundButton {
-  position: absolute;
-  bottom: 24px;
-  right: 28px;
-  z-index: 10;
-  background: rgba(14, 12, 10, 0.78);
-  backdrop-filter: blur(8px);
-  color: #f2e9dc;
-  border: 1px solid rgba(242, 233, 220, 0.25);
-  border-radius: 4px;
-  padding: 8px 14px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  width: clamp(120px, 15vw, 190px);
+  height: clamp(120px, 15vw, 190px);
+  transform: translate(-50%, -50%) rotate(-8deg);
+  background: var(--hq-red);
+  clip-path: polygon(50% 0, 61% 30%, 95% 20%, 72% 48%, 100% 64%, 66% 70%, 72% 100%, 50% 80%, 28% 100%, 34% 70%, 0 64%, 28% 48%, 5% 20%, 39% 30%);
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  font-family: var(--font-comic);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  color: var(--hq-white);
+  text-shadow: 3px 3px 0 var(--hq-ink);
+  transition: transform 0.2s ease;
 }
 
-.soundButton:hover {
-  background: rgba(139, 38, 27, 0.9);
-  border-color: #8b261b;
-  color: #ffffff;
-  transform: translateY(-2px);
+.facade:hover .burst {
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.08);
 }
 
-/* Gradiente na base para transição suave para a seção seguinte */
-.overlayBottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 20%;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(10, 8, 7, 0.3) 50%,
-    var(--paper) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
+.scrollHint {
+  text-align: center;
+  font-family: var(--font-comic);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  margin-top: 2.5rem;
+  color: var(--hq-ink);
 }
 
-/* Mobile — proporção 16:9 natural */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .banner {
-    height: 56.25vw;
-    min-height: 220px;
+    padding-top: calc(70px + 2rem);
   }
-  .iframe {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    min-width: 0;
+  .cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
     transform: none;
-    top: 0;
-    left: 0;
-  }
-  .soundButton {
-    bottom: 12px;
-    right: 14px;
-    padding: 6px 10px;
-    font-size: 0.6rem;
+    box-shadow: 8px 8px 0 var(--hq-ink);
   }
 }
