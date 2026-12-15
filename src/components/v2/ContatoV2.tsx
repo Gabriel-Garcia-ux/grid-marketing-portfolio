@@ -5,9 +5,8 @@ export default function ContatoV2() {
   return (
     <section id="contato" className={styles.section}>
       <div className={styles.titleContainer}>
-        <h2 className={styles.sectionTitle}>
-          <span className={styles.dropCapBox}>V</span>AMOS CONVERSAR!
-        </h2>
+        <span className={styles.chapterTag}>CAPÍTULO 6</span>
+        <h2 className={styles.sectionTitle}>VAMOS CONVERSAR!</h2>
 
       </div>
 
@@ -20,7 +19,7 @@ export default function ContatoV2() {
         {/* WHATSAPP */}
         <div className={styles.card}>
           <div className={styles.iconWrapper}>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#25D366" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
             </svg>
           </div>
@@ -39,7 +38,7 @@ export default function ContatoV2() {
         {/* EMAIL */}
         <div className={styles.card}>
           <div className={styles.iconWrapper}>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b261b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="2" />
               <path d="M22 6l-10 7L2 6" />
             </svg>
@@ -59,7 +58,7 @@ export default function ContatoV2() {
         {/* INSTAGRAM */}
         <div className={styles.card}>
           <div className={styles.iconWrapper}>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E1306C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
@@ -81,7 +80,7 @@ export default function ContatoV2() {
         {/* LINKEDIN */}
         <div className={styles.card}>
           <div className={styles.iconWrapper}>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0077B5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
               <rect x="2" y="9" width="4" height="12" />
               <circle cx="4" cy="4" r="2" />

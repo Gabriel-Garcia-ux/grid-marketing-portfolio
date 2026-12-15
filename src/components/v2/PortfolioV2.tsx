@@ -13,6 +13,9 @@ interface PortfolioV2Props {
   onSelectProject?: (item: PortfolioItem | null) => void;
 }
 
+// Vídeos a partir deste número ganham a estrela "NOVO!" (atualize a cada lote novo)
+const NEW_FROM = 29;
+
 export default function PortfolioV2({ selectedProject: externalSelected, onSelectProject }: PortfolioV2Props) {
   const [internalSelected, setInternalSelected] = useState<PortfolioItem | null>(null);
 
@@ -66,9 +69,9 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
   return (
     <section id="portfolio" className={styles.section}>
       <div className={styles.titleContainer}>
-        <h2 className={styles.sectionTitle}>
-          <span className={styles.dropCapBox}>P</span>ORTFÓLIO
-        </h2>
+        <span className={styles.chapterTag}>CAPÍTULO 4</span>
+        <h2 className={styles.sectionTitle}>PORTFÓLIO</h2>
+        <p className={styles.balloon}>Cada Reels é um capítulo. Escolhe um quadrinho e aperta o play!</p>
 
       </div>
 
@@ -81,7 +84,8 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
               className={styles.card}
               onClick={() => handleOpen(item)}
             >
-              <div className={styles.badgeNumber}>{displayNum}</div>
+              <div className={styles.badgeNumber}>CAP. {displayNum}</div>
+              {Number(item.id) >= NEW_FROM && <span className={styles.newStar}>NOVO!</span>}
               <div className={styles.playBadge}>▶</div>
 
               <div className={styles.posterWrapper}>

@@ -8,54 +8,45 @@ export default function SobreMimV2() {
 
   return (
     <section id="sobre" className={styles.section}>
-      {/* Imagem de Fundo Artística Integrada — A Criação de Adão */}
-      <div className={styles.bgWrapper} aria-hidden="true">
-        <Image
-          src="/imagens de obras para o background/imagens pro site/obra-2026-09-01-235227.png"
-          alt=""
-          fill
-          className={styles.bgImage}
-          priority
-        />
-        <div className={styles.bgOverlay} />
-      </div>
-
       <div className={styles.contentInner}>
         <div className={styles.titleContainer}>
-        <h2 className={styles.sectionTitle}>
-          <span className={styles.dropCapBox}>S</span>OBRE MIM
-        </h2>
-      </div>
-
-
-      <h3 className={styles.headline}>
-        {about.title}
-      </h3>
-
-      <div className={styles.editorialBody}>
-        <div className={styles.column}>
-          <p className={styles.paragraph}>
-            <span className={styles.firstLetter}>F</span>
-            {about.paragraphs.attention}
-          </p>
-
-          <p className={styles.paragraph}>
-            {about.paragraphs.interest}
-          </p>
+          <span className={styles.chapterTag}>CAPÍTULO 2</span>
+          <h2 className={styles.sectionTitle}>SOBRE MIM</h2>
         </div>
 
-        <div className={styles.column}>
-          <p className={styles.paragraph}>
-            <span className={styles.firstLetter}>M</span>
-            {about.paragraphs.differentiator}
-          </p>
+        <h3 className={styles.headline}>{about.title}</h3>
 
+        <div className={styles.layout}>
+          {/* Vinheta: A Criação de Adão */}
+          <figure className={styles.vignette}>
+            <Image
+              src="/imagens de obras para o background/imagens pro site/obra-2026-09-01-235227.png"
+              alt="Inspiração clássica: A Criação de Adão"
+              fill
+              sizes="(max-width: 900px) 100vw, 40vw"
+              className={styles.vignetteImg}
+            />
+            <figcaption className={styles.caption}>INSPIRAÇÃO CLÁSSICA</figcaption>
+          </figure>
 
-          <div className={styles.highlightBox}>
-            {about.paragraphs.desire}
+          <div className={styles.editorialBody}>
+            <div className={styles.column}>
+              <p className={styles.paragraph}>
+                <span className={styles.firstLetter}>F</span>
+                {about.paragraphs.attention}
+              </p>
+              <p className={styles.paragraph}>{about.paragraphs.interest}</p>
+            </div>
+
+            <div className={styles.column}>
+              <p className={styles.paragraph}>
+                <span className={styles.firstLetter}>M</span>
+                {about.paragraphs.differentiator}
+              </p>
+              <div className={styles.highlightBox}>{about.paragraphs.desire}</div>
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </section>
   );

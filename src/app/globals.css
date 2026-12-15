@@ -221,3 +221,31 @@ div[data-nextjs-router-announcer] {
   pointer-events: none !important;
   visibility: hidden !important;
 }
+
+/* ========================================
+   TEMA REVISTA EM QUADRINHOS (HQ)
+   Receita única usada por todas as seções.
+   ======================================== */
+:root {
+  --hq-paper:   #efe2c4;   /* papel de gibi amarelado */
+  --hq-paper-2: #e6d4ad;
+  --hq-ink:     #111111;   /* traço preto */
+  --hq-red:     #e5392b;   /* vermelho Grid */
+  --hq-red-dk:  #a8261b;
+  --hq-yellow:  #ffd200;   /* amarelo das legendas */
+  --hq-white:   #ffffff;
+  --hq-dot:     rgba(139, 38, 27, 0.16); /* retícula */
+  --hq-border:  5px solid var(--hq-ink);
+  --hq-shadow:  8px 8px 0 var(--hq-ink);
+  --hq-shadow-sm: 4px 4px 0 var(--hq-ink);
+  --font-comic: 'Bangers', 'Impact', sans-serif;      /* títulos, legendas */
+  --font-balloon: 'Comic Neue', 'Comic Sans MS', sans-serif; /* balões de fala */
+  --font-display: 'Bangers', 'Impact', sans-serif;
+}
+
+/* fundo de papel com retícula, usado no corpo todo */
+.hq-dots {
+  background-color: var(--hq-paper);
+  background-image: radial-gradient(var(--hq-dot) 1.6px, transparent 1.7px);
+  background-size: 11px 11px;
+}

@@ -97,9 +97,8 @@ export default function MinhasEdicoesV2({ onSelectProject }: MinhasEdicoesV2Prop
   return (
     <section id="minhas-edicoes" className={styles.section}>
       <div className={styles.titleContainer}>
-        <h2 className={styles.sectionTitle}>
-          <span className={styles.dropCapBox}>M</span>INHAS EDIÇÕES
-        </h2>
+        <span className={styles.chapterTag}>CAPÍTULO 1</span>
+        <h2 className={styles.sectionTitle}>MINHAS EDIÇÕES</h2>
 
       </div>
 
@@ -159,6 +158,7 @@ export default function MinhasEdicoesV2({ onSelectProject }: MinhasEdicoesV2Prop
             className={styles.monaLisaImg}
             priority
           />
+          <p className={styles.monaBalloon}>Esses são os favoritos dele!</p>
         </div>
 
       {/* Barra de Filtros dividida com espaço central (Print 4) */}
