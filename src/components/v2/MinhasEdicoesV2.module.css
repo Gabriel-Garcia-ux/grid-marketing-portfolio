@@ -369,3 +369,22 @@
     transform: translateY(-5%);
   }
 }
+
+/* Etiqueta "Editado com IA" na capa */
+.aiTag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 6;
+  background-color: #8b261b;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 7px;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}

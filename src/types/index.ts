@@ -10,6 +10,8 @@ export type PortfolioItem = {
   alt: string;
   thumbnailAspectRatio?: string;
   videoAspectRatio?: string;
+  /** Mostra a etiqueta "Editado com IA" na capa */
+  aiTag?: boolean;
 };
 
 export type SiteContent = {

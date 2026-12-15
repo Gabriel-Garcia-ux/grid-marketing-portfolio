@@ -25,48 +25,50 @@ export default function MinhasEdicoesV2({ onSelectProject }: MinhasEdicoesV2Prop
     {
       id: "01",
       title: "A REVOLUÇÃO DO NOMAD CHIP",
-      category: "Tech & Lifestyle",
+      category: "Edição com IA",
       poster: "/imagens moldura/Nova pasta/Nomad eCHIP.png",
       video: "https://youtube.com/shorts/U8dBsqud1uY?feature=share",
       item: {
         id: "E1",
         title: "A Revolução Invisível: Nomad Chip",
         client: "Grid Marketing",
-        category: "Tech & Lifestyle",
+        category: "Edição com IA",
         year: "2024",
         poster: "/imagens moldura/Nova pasta/Nomad eCHIP.png",
         video: "https://youtube.com/shorts/U8dBsqud1uY?feature=share",
         alt: "Moldura do vídeo Nomad eCHIP",
+        aiTag: true,
       },
     },
     {
       id: "02",
       title: "O FUTURO NOS OLHOS: RAY-BAN META",
-      category: "Produto & Inovação",
+      category: "Edição com IA",
       poster: "/imagens moldura/Nova pasta/Rayban Meta.png",
       video: "https://youtube.com/shorts/ibrldvDBNyg?feature=share",
       item: {
         id: "E2",
         title: "O Futuro nos Olhos: Ray-Ban Meta",
         client: "Grid Marketing",
-        category: "Produto & Inovação",
+        category: "Edição com IA",
         year: "2024",
         poster: "/imagens moldura/Nova pasta/Rayban Meta.png",
         video: "https://youtube.com/shorts/ibrldvDBNyg?feature=share",
         alt: "Moldura do vídeo Rayban Meta",
+        aiTag: true,
       },
     },
     {
       id: "03",
       title: "DO CAOS BRUTO À OBRA-PRIMA",
-      category: "Bastidores & Processo",
+      category: "Arquitetura & Marmoraria",
       poster: "/imagens moldura/Nova pasta/do bruto ao projeto.png",
       video: "https://youtube.com/shorts/3Mzjrb7DbNE?feature=share",
       item: {
         id: "E3",
         title: "Do Caos Bruto à Obra-Prima",
         client: "Grid Marketing",
-        category: "Bastidores & Processo",
+        category: "Arquitetura & Marmoraria",
         year: "2024",
         poster: "/imagens moldura/Nova pasta/do bruto ao projeto.png",
         video: "https://youtube.com/shorts/3Mzjrb7DbNE?feature=share",
@@ -76,14 +78,14 @@ export default function MinhasEdicoesV2({ onSelectProject }: MinhasEdicoesV2Prop
     {
       id: "04",
       title: "O ANÚNCIO QUE ESCALA VENDAS",
-      category: "Growth & Conversão",
+      category: "Marketing Digital",
       poster: "/imagens moldura/novos videos/molduras/GRID ANUNCIO.png",
       video: "https://youtube.com/shorts/tkXd3vp7mwc?feature=share",
       item: {
         id: "E4",
         title: "O Anúncio Criado para Escalar Vendas",
         client: "Grid Marketing",
-        category: "Growth & Conversão",
+        category: "Marketing Digital",
         year: "2024",
         poster: "/imagens moldura/novos videos/molduras/GRID ANUNCIO.png",
         video: "https://youtube.com/shorts/tkXd3vp7mwc?feature=share",
@@ -138,6 +140,7 @@ export default function MinhasEdicoesV2({ onSelectProject }: MinhasEdicoesV2Prop
                     sizes="(max-width: 768px) 100vw, 240px"
                     className={styles.posterImg}
                   />
+                  {feat.item.aiTag && <span className={styles.aiTag}>✦ Editado com IA</span>}
                 </div>
                 <div className={styles.cardTitle}>{feat.title}</div>
                 <div className={styles.cardCategory}>{feat.category}</div>

@@ -34,6 +34,8 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
     }
   };
 
+  const isWide = selectedItem?.videoAspectRatio?.replace(/\s/g, "") === "16/9";
+
   const currentIndex = selectedItem ? portfolioItems.findIndex((item) => item.id === selectedItem.id) : -1;
 
   const handlePrev = (e?: React.MouseEvent) => {
@@ -90,6 +92,7 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
                   sizes="(max-width: 768px) 50vw, 220px"
                   className={styles.posterImg}
                 />
+                {item.aiTag && <span className={styles.aiTag}>✦ Editado com IA</span>}
               </div>
 
               <div className={styles.cardTitle}>{item.title}</div>
@@ -103,7 +106,7 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
       {selectedItem && (
         <div className={styles.modalOverlay} onClick={handleClose}>
           <div
-            className={styles.modalContent}
+            className={`${styles.modalContent} ${isWide ? styles.modalContentWide : ""}`}
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -118,7 +121,7 @@ export default function PortfolioV2({ selectedProject: externalSelected, onSelec
               ×
             </button>
 
-            <div className={styles.modalVideoWrapper}>
+            <div className={`${styles.modalVideoWrapper} ${isWide ? styles.modalVideoWrapperWide : ""}`}>
               <SmartVideoPlayer
                 src={selectedItem.video}
                 poster={selectedItem.poster}
