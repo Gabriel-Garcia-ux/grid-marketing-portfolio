@@ -1,6 +1,7 @@
 "use client";
 
 import { siteContent } from "@/content/site-content";
+import { SITE_URL } from "@/content/site-url";
 
 interface JsonLdProps {
   linkedinUrl?: string;
@@ -15,20 +16,20 @@ export default function JsonLd({ linkedinUrl }: JsonLdProps) {
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://gridmarketing.com.br/#gabriel",
+        "@id": `${SITE_URL}/#gabriel`,
         name: "Gabriel Garcia",
         jobTitle: "Editor de Vídeo, Designer Gráfico e Estrategista Digital",
-        worksFor: { "@id": "https://gridmarketing.com.br/#org" },
+        worksFor: { "@id": `${SITE_URL}/#org` },
         sameAs,
       },
       {
         "@type": "Organization",
-        "@id": "https://gridmarketing.com.br/#org",
+        "@id": `${SITE_URL}/#org`,
         name: "Grid Marketing",
-        url: "https://gridmarketing.com.br",
+        url: `${SITE_URL}`,
         description:
           "Edição de vídeos, criação de sites, criação de imagens e growth marketing.",
-        founder: { "@id": "https://gridmarketing.com.br/#gabriel" },
+        founder: { "@id": `${SITE_URL}/#gabriel` },
         sameAs,
       },
     ],

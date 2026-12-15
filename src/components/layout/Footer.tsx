@@ -32,7 +32,7 @@ export default function Footer() {
       {/* Imagem de Fundo Artística Clara Integrada */}
       <div className={styles.bgWrapper} aria-hidden="true">
         <Image
-          src="/imagens de obras para o background/imagens pro site/ChatGPT Image 1 de set. de 2026, 23_40_52.png"
+          src="/imagens de obras para o background/imagens pro site/obra-2026-09-01-234052.png"
           alt=""
           fill
           className={styles.bgImage}

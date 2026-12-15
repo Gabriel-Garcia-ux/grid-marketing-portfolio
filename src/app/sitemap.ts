@@ -1,9 +1,10 @@
 import { MetadataRoute } from "next";
+import { SITE_URL } from "@/content/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://gridmarketing.com.br",
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,

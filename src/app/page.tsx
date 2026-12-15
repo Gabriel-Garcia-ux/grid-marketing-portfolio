@@ -25,6 +25,9 @@ export default function Home() {
       <Header />
 
       <main id="inicio">
+        <h1 className="visually-hidden">
+          Grid Marketing: portfólio de Gabriel Garcia, edição de vídeo para Reels, criação de sites e design
+        </h1>
         {/* Banner Principal em Vídeo Original do Site */}
         <VideoBanner />
 

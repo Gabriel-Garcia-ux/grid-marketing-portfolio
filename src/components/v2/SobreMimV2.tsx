@@ -11,7 +11,7 @@ export default function SobreMimV2() {
       {/* Imagem de Fundo Artística Integrada — A Criação de Adão */}
       <div className={styles.bgWrapper} aria-hidden="true">
         <Image
-          src="/imagens de obras para o background/imagens pro site/ChatGPT Image 1 de set. de 2026, 23_52_27.png"
+          src="/imagens de obras para o background/imagens pro site/obra-2026-09-01-235227.png"
           alt=""
           fill
           className={styles.bgImage}

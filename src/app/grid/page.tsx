@@ -165,7 +165,7 @@ export default function GridBioPage() {
               <span>ASSISTIR INTRODUÇÃO</span>
             </div>
             <Image
-              src="/imagens de obras para o background/imagens pro site/ChatGPT Image 1 de set. de 2026, 23_52_27.png"
+              src="/imagens de obras para o background/imagens pro site/obra-2026-09-01-235227.png"
               alt="Grid Marketing Vídeo"
               fill
               className={styles.videoThumbImg}
