@@ -23,7 +23,7 @@ export default function SobreMimV2() {
               src="/imagens de obras para o background/imagens pro site/obra-2026-09-01-235227.png"
               alt="Inspiração clássica: A Criação de Adão"
               fill
-              sizes="(max-width: 900px) 100vw, 40vw"
+              sizes="(max-width: 1240px) 100vw, 1200px"
               className={styles.vignetteImg}
             />
             <figcaption className={styles.caption}>INSPIRAÇÃO CLÁSSICA</figcaption>

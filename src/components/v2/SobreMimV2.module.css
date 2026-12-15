@@ -25,13 +25,13 @@
   color: var(--hq-red); margin: 0 0 2rem; text-shadow: 3px 3px 0 var(--hq-ink);
 }
 .layout {
-  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 2rem; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem; align-items: start;
 }
 .vignette {
-  position: relative; margin: 0; height: 320px; overflow: hidden;
+  position: relative; margin: 0; width: 100%; aspect-ratio: 1898 / 829; overflow: hidden;
   background: var(--hq-white); border: var(--hq-border); box-shadow: var(--hq-shadow);
-  transform: rotate(-1deg);
+  transform: rotate(-0.6deg);
 }
 .vignetteImg { object-fit: cover; }
 .caption {
