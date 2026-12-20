@@ -497,3 +497,10 @@
   .card:nth-child(even) { transform: none; }
   .newStar { width: 60px; height: 60px; right: -8px; }
 }
+
+/* Etiqueta e estrela na borda do card, para não cobrir o texto do alto da capa */
+.badgeNumber { top: -18px; left: -12px; }
+.newStar { top: -40px; right: -24px; }
+@media (max-width: 700px) {
+  .newStar { top: -32px; right: -10px; }
+}
