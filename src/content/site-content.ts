@@ -11,7 +11,7 @@ export const siteContent: SiteContent = {
       handle: "@gridmarketingoficial",
       url: "https://www.instagram.com/gridmarketingoficial/?hl=pt-br",
     },
-    linkedinUrl: "https://linkedin.com",
+    linkedinUrl: "https://www.linkedin.com/in/gabriel-garcia-a46ab2230/",
   },
   hero: {
     badge: "PORTFÓLIO CRIATIVO",
@@ -31,9 +31,9 @@ export const siteContent: SiteContent = {
       attention:
         "eed onde tudo disputa os primeiros segundos de atenção, uma imagem bonita não basta. O conteúdo precisa criar interesse, conduzir o olhar e deixar uma impressão.",
       interest:
-        "Meu nome é Gabriel Garcia, tenho 29 anos e trabalho há 3 anos com edição de vídeos e criação visual. Sou formado em Design Gráfico e Marketing Digital, atuo na Wow Digital e também construí experiência na Zenit Marketing, na Graphic Lab e em diferentes projetos como freelancer.",
+        "Meu nome é Gabriel Garcia, tenho 29 anos e trabalho há 3 anos com edição de vídeos e criação visual. Sou formado em Design Gráfico e estou concluindo Marketing Digital. Atuo como PJ na WOW Digital, tenho passagem pela FNP Educação e pela Yeshua Educação e também atendo diferentes projetos como freelancer.",
       differentiator:
-        "eu processo combina direção de arte, narrativa, ritmo, sound design e visão de marketing. Trabalho com Adobe Photoshop, Adobe Premiere Pro, DaVinci Resolve, Adobe Illustrator, CapCut e Canva, além de ferramentas de IA e creative coding como Google Flow, Higgsfield, ChatGPT, Gemini, Claude, Google Antigravity e Remotion.",
+        "eu processo combina direção de arte, narrativa, ritmo, sound design e visão de marketing. Trabalho principalmente com CapCut, Adobe Photoshop e Canva, com apoio de Adobe Illustrator, Adobe Premiere Pro e DaVinci Resolve, além de ferramentas de IA e creative coding como Google Flow, Higgsfield, ChatGPT, Gemini, Claude, Google Antigravity e Remotion.",
 
       desire:
         "Essa combinação me permite criar vídeos, imagens e experiências digitais com identidade, acabamento cinematográfico e uma percepção visual premium. Não se trata de adicionar efeitos por adicionar, mas de fazer cada escolha comunicar melhor, valorizar a mensagem e elevar a forma como o público percebe a marca.",
@@ -74,7 +74,7 @@ export const siteContent: SiteContent = {
     },
   ],
   tools: {
-    editing: ["Adobe Premiere Pro", "DaVinci Resolve", "CapCut"],
+    editing: ["CapCut", "Adobe Premiere Pro", "DaVinci Resolve"],
     design: ["Adobe Photoshop", "Adobe Illustrator", "Canva"],
     creativeCodingAndAI: [
       "Google Flow",
@@ -91,17 +91,12 @@ export const siteContent: SiteContent = {
       company: "WOW DIGITAL",
       isCurrent: true,
       description:
-        "Atuação atual em ambiente de agência, conectando edição, criação de conteúdo, design e marketing para diferentes projetos e segmentos.",
+        "Editor de vídeo PJ. Edito conteúdo para redes sociais de restaurantes, arquitetos, lojas, advogados, corretoras e clientes das áreas de saúde e finanças.",
     },
     {
-      company: "ZENIT MARKETING",
+      company: "FNP E YESHUA EDUCAÇÃO",
       description:
-        "Experiência em rotina de agência, criação visual, produção de conteúdo e adaptação de entregas para diferentes objetivos de comunicação.",
-    },
-    {
-      company: "GRAPHIC LAB",
-      description:
-        "Experiência em design e produção visual, ampliando o repertório técnico e a capacidade de transformar referências em soluções aplicáveis.",
+        "Edição de vídeo na área da educação: cursos, palestras, Reels e material educativo para formações e graduações.",
     },
     {
       company: "PROJETOS FREELANCER",
@@ -111,7 +106,7 @@ export const siteContent: SiteContent = {
   ],
   education: [
     "Design Gráfico",
-    "Marketing Digital",
+    "Marketing Digital (cursando)",
     "Cursos e certificações complementares",
     "Certificados disponíveis no LinkedIn",
   ],

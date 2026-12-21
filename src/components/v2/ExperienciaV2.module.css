@@ -23,7 +23,7 @@
 .iconWrapper svg { width: 26px; height: 26px; }
 .grid {
   max-width: 1300px; margin: 0 auto; display: grid; gap: 1.6rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .card {
   background: var(--hq-white); border: var(--hq-border); box-shadow: var(--hq-shadow);

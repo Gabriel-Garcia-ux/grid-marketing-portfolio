@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./ContatoV2.module.css";
+import { siteContent } from "@/content/site-content";
 
 export default function ContatoV2() {
   return (
@@ -32,7 +33,7 @@ export default function ContatoV2() {
           >
             ABRIR WHATSAPP
           </a>
-          <span className={styles.contactInfo}>559 9215 9647</span>
+          <span className={styles.contactInfo}>(55) 99215-9647</span>
         </div>
 
         {/* EMAIL */}
@@ -45,9 +46,7 @@ export default function ContatoV2() {
           </div>
           <h3 className={styles.cardTitle}>EMAIL</h3>
           <a
-            href="https://mail.google.com/mail/u/1/#inbox?compose=new"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:gabrielgarciacontato01@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"
             className={styles.actionBtn}
           >
             ENVIAR EMAIL
@@ -88,7 +87,7 @@ export default function ContatoV2() {
           </div>
           <h3 className={styles.cardTitle}>LINKEDIN</h3>
           <a
-            href="https://linkedin.com"
+            href={siteContent.socials.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.actionBtn}
