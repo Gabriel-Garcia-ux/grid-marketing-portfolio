@@ -47,5 +47,6 @@ next-env.d.ts
 *.mkv
 public/videos portfolio/
 !public/videos portfolio/video do banner.mp4
+!public/videos/*.mp4
 public/servico/
 
