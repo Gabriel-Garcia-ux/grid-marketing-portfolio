@@ -15,7 +15,7 @@ interface PortfolioV2Props {
 }
 
 // Vídeos a partir deste número ganham a estrela "NOVO!" (atualize a cada lote novo)
-const NEW_FROM = 39;
+const NEW_FROM = 58;
 
 export default function PortfolioV2({ selectedProject: externalSelected, onSelectProject }: PortfolioV2Props) {
   const [internalSelected, setInternalSelected] = useState<PortfolioItem | null>(null);
